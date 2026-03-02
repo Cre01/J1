@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Jory 🌙</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background: radial-gradient(circle at bottom, #1a1c3b 0%, #0c0d22 60%, #070816 100%);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+}
+
+/* نجوم خلفيه */
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  border-radius:50%;
+  opacity:0.5;
+  animation: twinkle 6s infinite ease-in-out;
+}
+
+@keyframes twinkle{
+  0%,100%{opacity:0.2;}
+  50%{opacity:1;}
+}
+
+/* نقاط ضوء تطفو */
+.sparkle{
+  position:absolute;
+  width:4px;
+  height:4px;
+  background:#ffffffaa;
+  border-radius:50%;
+  filter:blur(1px);
+  animation: floatUp 8s linear forwards;
+}
+
+@keyframes floatUp{
+  from{ transform:translateY(0); opacity:0; }
+  20%{ opacity:0.8; }
+  to{ transform:translateY(-200px); opacity:0; }
+}
+
+/* قلوب ناعمه */
+.floating-heart{
+  position:absolute;
+  font-size:14px;
+  opacity:0.6;
+  animation: floatHeart 10s linear forwards;
+}
+
+@keyframes floatHeart{
+  from{ transform:translateY(0) scale(0.8); opacity:0; }
+  20%{ opacity:0.7; }
+  to{ transform:translateY(-250px) scale(1.2); opacity:0; }
+}
+
+/* القمر */
+.moon{
+  position:absolute;
+  top:-150px;
+  right:100px;
+  width:130px;
+  height:130px;
+  background: radial-gradient(circle at 30% 30%, #ffffff, #d9d9ff);
+  border-radius:50%;
+  box-shadow: 0 0 80px #b8c0ff55;
+  animation: riseMoon 4s ease-out forwards;
+}
+
+@keyframes riseMoon{
+  to{ top:80px; }
+}
+
+/* الكرت */
+.card{
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(18px);
+  padding:50px;
+  width:370px;
+  border-radius:30px;
+  text-align:center;
+  box-shadow:0 0 50px #00000066;
+  position:relative;
+  z-index:2;
+}
+
+h1{
+  font-size:24px;
+  margin-bottom:25px;
+  font-weight:400;
+  letter-spacing:1px;
+  color:#e9e9ff;
+  animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 5px #aaaaff; }
+  to{ text-shadow:0 0 18px #ffffff; }
+}
+
+p{
+  font-size:15px;
+  line-height:1.9;
+  min-height:170px;
+  color:#f1f1ff;
+}
+
+button{
+  margin-top:25px;
+  padding:10px 22px;
+  border:none;
+  border-radius:25px;
+  background:rgba(255,255,255,0.08);
+  color:#ffffff;
+  cursor:pointer;
+  transition:0.4s;
+  font-size:14px;
+}
+
+button:hover{
+  background:rgba(255,255,255,0.18);
+}
+
+.extra{
+  opacity:0;
+  margin-top:20px;
+  font-size:14px;
+  line-height:1.8;
+  color:#dddfff;
+  transition:opacity 1.5s ease;
+}
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+
+<div class="card">
+  <h1>Good Night, Jory 🤍</h1>
+  <p id="text"></p>
+  <button onclick="showExtra()">همسه هادئه ✨</button>
+  <div class="extra" id="extraText">
+    تذكري قبل ما تنامين 🤍<br>
+    انك تستحقين راحه حقيقيه<br>
+    وتستحقين ايام هاديه تشبه قلبك<br>
+ تصبحين على خير جوري 🌙
+  </div>
+</div>
+
+<script>
+// نجوم خلفيه
+for(let i=0;i<120;i++){
+  let star=document.createElement("div");
+  star.className="star";
+  star.style.top=Math.random()*100+"%";
+  star.style.left=Math.random()*100+"%";
+  star.style.animationDuration=(4+Math.random()*4)+"s";
+  document.body.appendChild(star);
+}
+
+// كتابة تدريجية
+const message =
+"لجوري 🤍\n\n" +
+"اتمنى هالليله تكون حضن هادي لقلبك\n" +
+"تطفي كل التعب اللي داخلك\n" +
+"وتهدي كل الافكار اللي ما تبي تسكت\n\n" +
+"اتمنى لما تحطين راسك عالمخده\n" +
+"تحسين بأمان خفيف يلفك من كل جهه\n" +
+"كأن الدنيا قررت تصير لطيفه عشانك\n\n" +
+"نامي بهدوء\n" +
+"نامي وانتي مرتاحه\n" +
+"وخلي بكرا يجيك وانتي اقوى واخف ✨";
+
+let i=0;
+function typeWriter(){
+  if(i<message.length){
+    document.getElementById("text").innerHTML +=
+    message.charAt(i)==="\n"?"<br>":message.charAt(i);
+    i++;
+    setTimeout(typeWriter,40);
+  }
+}
+typeWriter();
+
+function showExtra(){
+  document.getElementById("extraText").style.opacity="1";
+}
+
+// توليد قلوب تطفو
+setInterval(()=>{
+  let heart=document.createElement("div");
+  heart.className="floating-heart";
+  heart.innerHTML="🤍";
+  heart.style.left=Math.random()*100+"%";
+  heart.style.bottom="0px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),10000);
+},3000);
+
+// توليد نقاط ضوء
+setInterval(()=>{
+  let sparkle=document.createElement("div");
+  sparkle.className="sparkle";
+  sparkle.style.left=Math.random()*100+"%";
+  sparkle.style.bottom="0px";
+  document.body.appendChild(sparkle);
+  setTimeout(()=>sparkle.remove(),8000);
+},2000);
+
+</script>
+
+</body>
+</html>
